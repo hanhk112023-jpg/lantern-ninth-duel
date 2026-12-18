@@ -1,3 +1,7 @@
+// The Ninth Lantern entrypoint: hands in the card duel in game/ (title screen,
+// four-lane table against the Lantern Keeper, win/loss screens) with its four
+// screenshots, and writes the dossier the judge reads. The copying and dossier
+// logic below follows the kit starter's shape; the game itself is original.
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -22,6 +26,7 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
+console.log('The Ninth Lantern: handing in the duel, its table and its screenshots.');
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
